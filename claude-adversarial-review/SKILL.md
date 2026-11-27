@@ -1,5 +1,5 @@
 ---
-name: codex-adversarial-review
+name: claude-adversarial-review
 description: |
   對抗性代碼審查 — 主動嘗試推翻你的變更，而非驗證它。
   Review-only，不修復問題。支援 --base、--scope、焦點文字。
@@ -31,7 +31,7 @@ Parse these flags from the arguments:
 - `--background` — run as a Claude background task, do not ask
 - `--base <ref>` — override auto-detected base branch
 - `--scope auto|working-tree|branch` — review scope
-- Everything after the flags is **focus text** (e.g., `/adversarial-review security`)
+- Everything after the flags is **focus text** (e.g., `/claude-adversarial-review security`)
 
 ---
 

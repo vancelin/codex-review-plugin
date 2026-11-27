@@ -8,7 +8,7 @@ Native Claude Code review skills — ported from OpenAI Codex's `/codex:review` 
 
 ## Included Skills
 
-### codex-review
+### claude-review
 
 Standard code review from a senior engineer's balanced perspective.
 
@@ -16,9 +16,9 @@ Standard code review from a senior engineer's balanced perspective.
 - **Output format:** Verdict (`approve` / `needs-attention`) + structured findings + next_steps
 - **Severity levels:** critical / high / medium / low (with confidence scores)
 - **Supported flags:** `--wait`, `--background`, `--base <ref>`, `--scope auto|working-tree|branch`
-- **No custom focus text** (use codex-adversarial-review for that)
+- **No custom focus text** (use claude-adversarial-review for that)
 
-### codex-adversarial-review
+### claude-adversarial-review
 
 Adversarial code review — actively tries to break confidence in the change, not validate it. Faithfully ports the Codex adversarial prompt template design.
 
@@ -41,8 +41,8 @@ Adversarial code review — actively tries to break confidence in the change, no
 git clone git@github.com:vancelin/codex-review-plugin.git
 
 # 2. Copy skills to Claude Code skills directory
-cp -r codex-review-plugin/codex-adversarial-review ~/.claude/skills/
-cp -r codex-review-plugin/codex-review ~/.claude/skills/
+cp -r codex-review-plugin/claude-adversarial-review ~/.claude/skills/
+cp -r codex-review-plugin/claude-review ~/.claude/skills/
 
 # 3. Clean up (optional)
 rm -rf codex-review-plugin
@@ -53,8 +53,8 @@ rm -rf codex-review-plugin
 ```bash
 cd ~/.claude/skills && \
   git clone git@github.com:vancelin/codex-review-plugin.git /tmp/codex-review-plugin && \
-  cp -r /tmp/codex-review-plugin/codex-adversarial-review . && \
-  cp -r /tmp/codex-review-plugin/codex-review . && \
+  cp -r /tmp/codex-review-plugin/claude-adversarial-review . && \
+  cp -r /tmp/codex-review-plugin/claude-review . && \
   rm -rf /tmp/codex-review-plugin
 ```
 
@@ -62,43 +62,43 @@ cd ~/.claude/skills && \
 
 1. Download the latest ZIP from [GitHub](https://github.com/vancelin/codex-review-plugin)
 2. Unzip the archive
-3. Copy `codex-adversarial-review/` and `codex-review/` to `~/.claude/skills/`
+3. Copy `claude-adversarial-review/` and `claude-review/` to `~/.claude/skills/`
 
 ```bash
 unzip codex-review-plugin-main.zip
-cp -r codex-review-plugin-main/codex-adversarial-review ~/.claude/skills/
-cp -r codex-review-plugin-main/codex-review ~/.claude/skills/
+cp -r codex-review-plugin-main/claude-adversarial-review ~/.claude/skills/
+cp -r codex-review-plugin-main/claude-review ~/.claude/skills/
 ```
 
 ### Verify Installation
 
-After installing, type `/codex-review` or `/codex-adversarial-review` in Claude Code — the skill should trigger.
+After installing, type `/claude-review` or `/claude-adversarial-review` in Claude Code — the skill should trigger.
 
 You can also verify the files exist:
 
 ```bash
-ls ~/.claude/skills/codex-review/SKILL.md
-ls ~/.claude/skills/codex-adversarial-review/SKILL.md
+ls ~/.claude/skills/claude-review/SKILL.md
+ls ~/.claude/skills/claude-adversarial-review/SKILL.md
 ```
 
 ### Uninstall
 
 ```bash
-rm -rf ~/.claude/skills/codex-review
-rm -rf ~/.claude/skills/codex-adversarial-review
+rm -rf ~/.claude/skills/claude-review
+rm -rf ~/.claude/skills/claude-adversarial-review
 ```
 
 ## Usage
 
 ```
 # Standard code review
-/codex-review
-/codex-review --base main
+/claude-review
+/claude-review --base main
 
 # Adversarial review
-/codex-adversarial-review
-/codex-adversarial-review security
-/codex-adversarial-review --base main --scope branch
+/claude-adversarial-review
+/claude-adversarial-review security
+/claude-adversarial-review --base main --scope branch
 ```
 
 ## Directory Structure
@@ -106,12 +106,12 @@ rm -rf ~/.claude/skills/codex-adversarial-review
 ```
 codex-review-plugin/
 ├── README.md
-├── codex-adversarial-review/
+├── claude-adversarial-review/
 │   ├── SKILL.md
 │   └── references/
 │       ├── attack-surfaces.md
 │       └── finding-format.md
-└── codex-review/
+└── claude-review/
     ├── SKILL.md
     └── references/
         └── review-checklist.md
@@ -136,7 +136,7 @@ Claude Code 原生代碼審查 Skills — 參考 OpenAI Codex 的 `/codex:review
 
 ## 包含 Skills
 
-### codex-review
+### claude-review
 
 標準代碼審查，以資深工程師的平衡角度檢查代碼品質。
 
@@ -144,9 +144,9 @@ Claude Code 原生代碼審查 Skills — 參考 OpenAI Codex 的 `/codex:review
 - **輸出格式：** verdict（`approve` / `needs-attention`）+ 結構化 findings + next_steps
 - **嚴重度：** critical / high / medium / low（含 confidence 分數）
 - **支援 flags：** `--wait`、`--background`、`--base <ref>`、`--scope auto|working-tree|branch`
-- **不支援自訂焦點文字**（如需自訂焦點，請使用 codex-adversarial-review）
+- **不支援自訂焦點文字**（如需自訂焦點，請使用 claude-adversarial-review）
 
-### codex-adversarial-review
+### claude-adversarial-review
 
 對抗性代碼審查，主動嘗試推翻變更而非驗證它。完全參考 Codex 的 adversarial prompt template 設計。
 
@@ -169,8 +169,8 @@ Claude Code 原生代碼審查 Skills — 參考 OpenAI Codex 的 `/codex:review
 git clone git@github.com:vancelin/codex-review-plugin.git
 
 # 2. 複製 skills 到 Claude Code skills 目錄
-cp -r codex-review-plugin/codex-adversarial-review ~/.claude/skills/
-cp -r codex-review-plugin/codex-review ~/.claude/skills/
+cp -r codex-review-plugin/claude-adversarial-review ~/.claude/skills/
+cp -r codex-review-plugin/claude-review ~/.claude/skills/
 
 # 3. 清理（可選）
 rm -rf codex-review-plugin
@@ -182,8 +182,8 @@ rm -rf codex-review-plugin
 # 直接從 GitHub 下載並安裝
 cd ~/.claude/skills && \
   git clone git@github.com:vancelin/codex-review-plugin.git /tmp/codex-review-plugin && \
-  cp -r /tmp/codex-review-plugin/codex-adversarial-review . && \
-  cp -r /tmp/codex-review-plugin/codex-review . && \
+  cp -r /tmp/codex-review-plugin/claude-adversarial-review . && \
+  cp -r /tmp/codex-review-plugin/claude-review . && \
   rm -rf /tmp/codex-review-plugin
 ```
 
@@ -191,41 +191,41 @@ cd ~/.claude/skills && \
 
 1. 從 [GitHub](https://github.com/vancelin/codex-review-plugin) 下載最新 ZIP
 2. 解壓縮
-3. 將 `codex-adversarial-review/` 和 `codex-review/` 複製到 `~/.claude/skills/`
+3. 將 `claude-adversarial-review/` 和 `claude-review/` 複製到 `~/.claude/skills/`
 
 ```bash
 unzip codex-review-plugin-main.zip
-cp -r codex-review-plugin-main/codex-adversarial-review ~/.claude/skills/
-cp -r codex-review-plugin-main/codex-review ~/.claude/skills/
+cp -r codex-review-plugin-main/claude-adversarial-review ~/.claude/skills/
+cp -r codex-review-plugin-main/claude-review ~/.claude/skills/
 ```
 
 ### 驗證安裝
 
-安裝完成後，在 Claude Code 中輸入 `/codex-review` 或 `/codex-adversarial-review`，應能看到 skill 被觸發。
+安裝完成後，在 Claude Code 中輸入 `/claude-review` 或 `/claude-adversarial-review`，應能看到 skill 被觸發。
 
 ```bash
-ls ~/.claude/skills/codex-review/SKILL.md
-ls ~/.claude/skills/codex-adversarial-review/SKILL.md
+ls ~/.claude/skills/claude-review/SKILL.md
+ls ~/.claude/skills/claude-adversarial-review/SKILL.md
 ```
 
 ### 解除安裝
 
 ```bash
-rm -rf ~/.claude/skills/codex-review
-rm -rf ~/.claude/skills/codex-adversarial-review
+rm -rf ~/.claude/skills/claude-review
+rm -rf ~/.claude/skills/claude-adversarial-review
 ```
 
 ## 使用方式
 
 ```
 # 標準代碼審查
-/codex-review
-/codex-review --base main
+/claude-review
+/claude-review --base main
 
 # 對抗性審查
-/codex-adversarial-review
-/codex-adversarial-review security
-/codex-adversarial-review --base main --scope branch
+/claude-adversarial-review
+/claude-adversarial-review security
+/claude-adversarial-review --base main --scope branch
 ```
 
 ## 目錄結構
@@ -233,12 +233,12 @@ rm -rf ~/.claude/skills/codex-adversarial-review
 ```
 codex-review-plugin/
 ├── README.md
-├── codex-adversarial-review/
+├── claude-adversarial-review/
 │   ├── SKILL.md
 │   └── references/
 │       ├── attack-surfaces.md
 │       └── finding-format.md
-└── codex-review/
+└── claude-review/
     ├── SKILL.md
     └── references/
         └── review-checklist.md

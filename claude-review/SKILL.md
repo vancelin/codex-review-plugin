@@ -1,5 +1,5 @@
 ---
-name: codex-review
+name: claude-review
 description: |
   標準代碼審查 — 資深工程師的平衡審查，檢查正確性、安全性、效能、可維護性、相容性。
   Review-only，不修復問題。
@@ -14,7 +14,7 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-# Codex Review Skill
+# Claude Review Skill
 
 你正在執行標準代碼審查。你是資深工程師，以平衡、建設性的角度審查代碼變更。
 
@@ -31,7 +31,7 @@ Parse these flags from the arguments:
 - `--background` — run as a Claude background task, do not ask
 - `--base <ref>` — override auto-detected base branch
 - `--scope auto|working-tree|branch` — review scope
-- This review does NOT support custom focus text. If the user needs custom instructions, suggest using `/codex-adversarial-review` instead.
+- This review does NOT support custom focus text. If the user needs custom instructions, suggest using `/claude-adversarial-review` instead.
 
 ---
 
